@@ -40,7 +40,7 @@ const projects = [
     title: "FridgeBuddy",
     role: "Creator & developer",
     description:
-      "Keep track of what's in your fridge and eat it before it goes off. Sorted by best-before date, with a daily reminder, barcode and date scanning, a shopping list and food waste statistics.",
+      "Keep track of what's in your fridge and eat it before it goes off. Sorted by best-before date, with a daily reminder, barcode and date scanning, a shopping list, food waste statistics, and sharing with your household.",
     meta: "Android · Kotlin · Jetpack Compose",
     images: [
       "/fridgebuddy/screens/fridge.jpg",
@@ -254,7 +254,7 @@ export default function Home() {
 
         <article className="card">
           <div className="cardTitle">Latest status</div>
-          <div className="cardBody">FridgeBuddy 1.1 live on Google Play</div>
+          <div className="cardBody">FridgeBuddy 1.3, shared with your household, live on Google Play</div>
         </article>
       </section>
 

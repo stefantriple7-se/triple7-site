@@ -5,15 +5,15 @@ import s from "./fridgebuddy.module.css";
 
 const GOOGLE_PLAY = "https://play.google.com/store/apps/details?id=se.triple7.fridgebuddy";
 
-// The screenshots come from version 1.2: most on a Pixel 8 Pro emulator with demo data
-// (540x1202 after scaling), the barcode and date scans on a Galaxy S24 with a real package
-// (status bar cropped off, 540x1115), and the reminder from the emulator's notification shade,
-// cut off below FridgeBuddy's notifications (540x721).
+// The fridge and the household come from version 1.3, the rest from 1.2: most on a Pixel 8 Pro
+// emulator with demo data (540x1202 after scaling), the barcode and date scans on a Galaxy S24
+// with a real package (status bar cropped off, 540x1115), and the reminder from the emulator's
+// notification shade, cut off below FridgeBuddy's notifications (540x721).
 
 export const metadata: Metadata = {
   title: "FridgeBuddy – Triple7 Studios",
   description:
-    "Keep track of what's in your fridge and eat it before it goes off. Sorted by best-before date, with a daily reminder, barcode and date scanning, and a shopping list.",
+    "Keep track of what's in your fridge and eat it before it goes off. Sorted by best-before date, with a daily reminder, barcode and date scanning, a shopping list, and sharing with your household.",
 };
 
 const EMULATOR = { width: 540, height: 1202 };
@@ -22,6 +22,7 @@ const SHADE = { width: 540, height: 721 };
 
 const SCREENS = [
   { file: "fridge.jpg", ...EMULATOR, alt: "The fridge: past date, eat soon and later, each sorted by category" },
+  { file: "household.jpg", ...EMULATOR, alt: "A household of three sharing the fridge, and a code with a QR code to invite one more" },
   { file: "barcode.jpg", ...PHONE, alt: "Adding a soured milk after a barcode scan: name and category from Open Food Facts, best before in 3 days" },
   { file: "date.jpg", ...PHONE, alt: "Scanning the dot-matrix best-before date on a carton: Sunday, November 29, 2026" },
   { file: "reminder.jpg", ...SHADE, alt: "The morning reminder, one notification per product, with Eaten, Thrown away and +2 days" },
@@ -34,6 +35,11 @@ const SCREENS = [
 ];
 
 const FEATURES = [
+  {
+    icon: "👥",
+    title: "Shared with your household",
+    text: "Everyone in the household sees the same fridge and shopping list, and changes show up on everyone's phone right away. Up to six people, invited with a code or a QR code.",
+  },
   {
     icon: "🗓️",
     title: "Sorted by date or category",
@@ -67,7 +73,7 @@ const FEATURES = [
   {
     icon: "📊",
     title: "Less food waste",
-    text: "See how much you eat and how much you throw away, week by week, and what you throw away most often.",
+    text: "See how much you eat and how much you throw away, week by week, and what you throw away most often. In a household, everyone's counts.",
   },
   {
     icon: "🏠",
@@ -91,6 +97,14 @@ const TECH = [
       "Barcodes and dates read on the phone with CameraX and ML Kit",
       "A barcode counts only when several frames agree, so a misread never gets through",
       "Its own date parser, tested against photos and recorded scans of real packaging",
+    ],
+  },
+  {
+    title: "Households",
+    items: [
+      "Each phone keeps its own database; a sync layer mirrors it to Cloud Firestore in the EU",
+      "Works offline: changes wait on the phone and sync when it's back online",
+      "Anonymous sign-in, App Check, and security rules tested against the Firebase emulator",
     ],
   },
   {
@@ -118,8 +132,8 @@ export default function FridgeBuddyPage() {
           <h1 className={s.title}>FridgeBuddy</h1>
           <p className={s.lede}>
             Keep track of what&apos;s in your fridge and eat it before it goes off. FridgeBuddy
-            sorts your food by date, reminds you in time and helps you throw away less. No
-            account, no ads, and your fridge stays on your phone.
+            sorts your food by date, reminds you in time and helps you throw away less, on your
+            own or together with your household. No account and no ads.
           </p>
           <div className={s.chips}>
             <a className={s.chip} href={GOOGLE_PLAY} target="_blank" rel="noreferrer">
@@ -175,14 +189,16 @@ export default function FridgeBuddyPage() {
           <article className={s.panel}>
             <div className={s.cardTitle}>Free</div>
             <ul className={s.list}>
-              <li>Everything in the app</li>
+              <li>Everything else in the app</li>
               <li>3 scans a month: barcode, best-before date or product name</li>
+              <li>Joining a household someone else created</li>
             </ul>
           </article>
           <article className={`${s.panel} ${s.premium}`}>
             <div className={s.cardTitle}>FridgeBuddy Premium</div>
             <ul className={s.list}>
               <li>Unlimited scanning</li>
+              <li>Creating a household to share the fridge with</li>
               <li>A one-time purchase that never renews</li>
             </ul>
           </article>
@@ -192,8 +208,8 @@ export default function FridgeBuddyPage() {
       <section>
         <h2 className={s.sectionTitle}>Technical overview</h2>
         <p className={s.sectionSubtitle}>
-          Everything runs on the phone. Only barcode numbers go out, to look up a product, and
-          what you choose to share with other users.
+          Everything runs on the phone. Only barcode numbers go out, to look up a product, what
+          you choose to share with other users, and, in a household, what it shares.
         </p>
         <div className={s.grid}>
           {TECH.map((block) => (
