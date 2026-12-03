@@ -3,6 +3,20 @@ import Link from "next/link";
 
 const projects = [
   {
+    href: "/copperdeep",
+    title: "Copperdeep",
+    role: "Creator & developer · Coming soon",
+    description:
+      "A pixel-art cave rescue. Fly a gyro-pack rescuer down a flooding copper mine, blast through barricades with TNT and bring the trapped miners home before the air runs out. 30 hand-built levels, a love letter to the 8-bit cave rescues.",
+    meta: "Android & iOS, and the web on Poki · TypeScript · Canvas · Capacitor",
+    images: [
+      "/copperdeep/screens/2.jpg",
+      "/copperdeep/screens/3.jpg",
+    ],
+    thumbRatio: 16 / 9, // landscape: two fit on one row
+  },
+
+  {
     href: "/wisplight",
     title: "Wisplight",
     role: "Co-developer · AR ghost hunt & in-app UX",

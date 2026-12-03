@@ -5,7 +5,7 @@ import s from "../../legal.module.css";
 export const metadata: Metadata = {
   title: "Copperdeeps integritetspolicy",
   description:
-    "Copperdeep har inga konton. Dina framsteg och topplistor stannar i din enhet. Gratisappen visar annonser från Google, anpassade bara om du godkänner det.",
+    "Copperdeep har inga konton. Dina framsteg och topplistor stannar i din enhet. Gratisappen visar annonser från Google, och i Europa anpassas de bara om du godkänner det.",
   alternates: privacyAlternates("sv"),
 };
 
@@ -15,7 +15,7 @@ export default function CopperdeepPrivacySvPage() {
       <div className={s.hero}>
         <h1>Copperdeeps integritetspolicy</h1>
         <p className={s.note}>Senast uppdaterad: 3 december 2026</p>
-        <p className={s.lede}>Copperdeep har inga konton och inget att logga in på. Dina framsteg, topplistor och inställningar stannar i din enhet. Gratisappen för iPhone och Android visar annonser från Google, och de anpassas efter dig bara om du godkänner det. På webben spelar du Copperdeep på Poki, och där gäller Pokis egen integritetspolicy för webbplatsen och dess annonser.</p>
+        <p className={s.lede}>Copperdeep har inga konton och inget att logga in på. Dina framsteg, topplistor och inställningar stannar i din enhet. Gratisappen för iPhone och Android visar annonser från Google. I Europa anpassas de efter dig bara om du godkänner det. På webben spelar du Copperdeep på Poki, och där gäller Pokis egen integritetspolicy för webbplatsen och dess annonser.</p>
       </div>
 
       <h2>Vilka vi är</h2>

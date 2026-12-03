@@ -5,7 +5,7 @@ import s from "../legal.module.css";
 export const metadata: Metadata = {
   title: "Copperdeep privacy policy",
   description:
-    "Copperdeep has no accounts. Your progress and high scores stay on your device. The free app shows ads from Google, personalised only if you agree.",
+    "Copperdeep has no accounts. Your progress and high scores stay on your device. The free app shows ads from Google; in Europe they are personalised only if you agree.",
   alternates: privacyAlternates("en"),
 };
 
@@ -15,7 +15,7 @@ export default function CopperdeepPrivacyPage() {
       <div className={s.hero}>
         <h1>Copperdeep privacy policy</h1>
         <p className={s.note}>Last updated: 3 December 2026</p>
-        <p className={s.lede}>Copperdeep has no accounts and nothing to sign in to. Your progress, high scores and settings stay on your device. The free app for iPhone and Android shows ads from Google, and they are personalised only if you agree. On the web you play Copperdeep on Poki, and Poki’s own privacy policy covers that site and its ads.</p>
+        <p className={s.lede}>Copperdeep has no accounts and nothing to sign in to. Your progress, high scores and settings stay on your device. The free app for iPhone and Android shows ads from Google. In Europe they are personalised only if you agree. On the web you play Copperdeep on Poki, and Poki’s own privacy policy covers that site and its ads.</p>
       </div>
 
       <h2>Who we are</h2>

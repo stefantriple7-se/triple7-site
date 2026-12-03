@@ -1,0 +1,232 @@
+/* The Copperdeep showcase page: the site's dark look, with the game's colours (the cave's
+   purple dark, the copper logo, the sky-blue HUD text). */
+.page {
+  --cave: #0b0710;
+  --rock: #1d1026;
+  --line: rgba(255, 255, 255, 0.14);
+  --copper: #f0a050;
+  --copper-deep: #c2622a;
+  --sky: #9fdcff;
+  --ore: #5fe0c4;
+  --sand: #f6e7d6;
+  --muted-c: #c8b8e0;
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 22px 20px 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.back {
+  color: var(--muted);
+  font-size: 14px;
+}
+.back:hover {
+  color: var(--text);
+}
+
+.hero {
+  overflow: hidden;
+  border-radius: 24px;
+  border: 1px solid var(--line);
+  background:
+    radial-gradient(520px 300px at 100% 100%, rgba(240, 160, 80, 0.16), transparent 60%),
+    linear-gradient(180deg, #2a1622, var(--cave));
+}
+.banner {
+  display: block;
+  width: 100%;
+  height: auto;
+  image-rendering: pixelated;
+}
+.heroBody {
+  padding: 24px 28px 28px;
+}
+.kicker {
+  display: inline-flex;
+  padding: 4px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--muted-c);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.title {
+  margin: 12px 0 0;
+  color: var(--copper);
+  font-size: clamp(32px, 6vw, 48px);
+  font-weight: 700;
+  line-height: 1.05;
+  text-shadow: 0 3px 0 var(--copper-deep), 0 0 26px rgba(240, 160, 80, 0.35);
+}
+.tagline {
+  margin: 10px 0 0;
+  color: var(--sky);
+  font-size: 16px;
+}
+.lede {
+  margin: 14px 0 0;
+  max-width: 42rem;
+  color: var(--sand);
+  font-size: 17px;
+  line-height: 1.55;
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.06);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.soon {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--copper);
+}
+.role {
+  margin: 16px 0 0;
+  color: var(--muted-c);
+  font-size: 14px;
+}
+@media (max-width: 640px) {
+  .heroBody {
+    padding: 20px;
+  }
+}
+
+.sectionTitle {
+  margin: 0;
+  color: #e5e7eb;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+.sectionSubtitle {
+  margin: 6px 0 16px;
+  color: #9ca3af;
+  font-size: 0.9rem;
+}
+
+.screens {
+  display: flex;
+  gap: 14px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding: 4px 2px 16px;
+}
+.screen {
+  flex: 0 0 auto;
+  width: clamp(280px, 62vw, 540px);
+  margin: 0;
+  scroll-snap-align: start;
+}
+.screen img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.45);
+}
+.screen figcaption {
+  margin-top: 8px;
+  color: #9ca3af;
+  font-size: 0.85rem;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 12px;
+}
+.panel {
+  padding: 16px;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background: rgba(29, 16, 38, 0.75);
+}
+.step {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  margin-bottom: 8px;
+  border-radius: 999px;
+  background: var(--copper);
+  color: var(--cave);
+  font-size: 14px;
+  font-weight: 800;
+}
+.cardTitle {
+  color: #f9fafb;
+  font-size: 15px;
+  font-weight: 700;
+}
+.cardText {
+  margin: 4px 0 0;
+  color: #cbd5e1;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+/* The nod to the classics, set apart like a note pinned up in the mine. */
+.tribute {
+  padding: 22px 24px;
+  border-radius: 18px;
+  border: 1px dashed rgba(240, 160, 80, 0.55);
+  background:
+    radial-gradient(420px 200px at 0% 0%, rgba(95, 224, 196, 0.1), transparent 70%),
+    rgba(29, 16, 38, 0.75);
+}
+.tribute .sectionTitle {
+  color: var(--copper);
+}
+.tribute p {
+  margin: 10px 0 0;
+  max-width: 44rem;
+  color: var(--sand);
+  line-height: 1.6;
+}
+
+.list {
+  display: grid;
+  gap: 4px;
+  margin: 8px 0 0;
+  padding-left: 1.1em;
+  color: #cbd5e1;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  list-style: disc;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  margin-top: 16px;
+  font-size: 0.9rem;
+}
+.link {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.footer {
+  color: var(--muted);
+  font-size: 13px;
+}
