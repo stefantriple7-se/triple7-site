@@ -1,310 +1,247 @@
-import React from "react";
+import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
+import s from "./danskompis.module.css";
 
-const renderImage = (src: string, alt: string, caption: string) => {
-  return (
-    <figure
-      style={{
-        display: "flex",
-        flexDirection: "column",
-        alignItems: "center",
-        gap: "0.75rem",
-        flex: "0 1 160px",             // ← ger en "kortbredd" som kan wrappas
-        maxWidth: "180px",             // maxbredd per kort
-      }}
-    >
-      <div
-        style={{
-          width: "100%",
-          borderRadius: "1.5rem",
-          border: "1px solid #e2e8f0",
-          backgroundColor: "#f8fafc",
-          boxShadow: "0 10px 20px rgba(15, 23, 42, 0.08)",
-          padding: "0.75rem",
-          display: "flex",
-          justifyContent: "center",
-          alignItems: "center",
-        }}
-      >
-        <img
-          src={src}
-          alt={alt}
-          style={{
-            display: "block",
-            width: "100%",          // ← fyll figuren
-            height: "auto",
-          }}
-        />
-      </div>
-      <figcaption
-        style={{
-          fontSize: "0.75rem",
-          color: "#64748b",
-          textAlign: "center",
-        }}
-      >
-        {caption}
-      </figcaption>
-    </figure>
-  );
+// Screenshots from the app's debug-only preview screens on a Pixel 8 Pro emulator, with made-up
+// playlists (no Spotify data), scaled to 539x1200. Spotify's terms allow personal,
+// non-commercial use only, so the page speaks of training alone or with a dance partner, never
+// of classes, coaches or studios.
+
+export const metadata: Metadata = {
+  title: "Danskompis Träning – Triple7 Studios",
+  description:
+    "Train to your own music. Danskompis Träning turns your Spotify playlists into interval workouts, with play time, rest and start point for every track.",
 };
+
+const SCREEN = { width: 539, height: 1200 };
+
+const SCREENS = [
+  { file: "login.jpg", alt: "Signing in with Spotify, after accepting the terms of use" },
+  { file: "playlists.jpg", alt: "Your playlists, with the number of saved workouts for each" },
+  { file: "workout.jpg", alt: "A playlist as a workout, with play time, rest and start point for every track" },
+  { file: "track.jpg", alt: "Setting the play time, rest and start point for one track" },
+  { file: "playing.jpg", alt: "A workout running: the track plays for its set time" },
+  { file: "rest.jpg", alt: "Rest between tracks, with a countdown and the next track" },
+  { file: "templates.jpg", alt: "Templates that give every track the same play time and rest" },
+];
+
+const FEATURES = [
+  {
+    icon: "🎵",
+    title: "Your own playlists",
+    text: "Sign in with Spotify and pick one of your playlists, or one you collaborate on. Spotify plays the music, so it sounds just as it always does.",
+  },
+  {
+    icon: "⏱️",
+    title: "Play time, rest and start per track",
+    text: "Decide how long each track plays, how long you rest after it, and where in the track it starts, so you can skip a long intro.",
+  },
+  {
+    icon: "🔖",
+    title: "Saved workouts and templates",
+    text: "Save several workouts for the same playlist. Templates give every track the same play time and rest in one go: four built in, and your own.",
+  },
+  {
+    icon: "🔊",
+    title: "Beeps that never cover the music",
+    text: "The music fades out at the end of each track. During the rest you hear beeps with 60, 30 and 10 seconds to go, through the same speaker as the music, Bluetooth included.",
+  },
+  {
+    icon: "📱",
+    title: "Runs with the screen off",
+    text: "Put the phone down. The workout keeps going in the background, with a notification to pause, skip or stop it.",
+  },
+  {
+    icon: "🔒",
+    title: "No ads, no tracking",
+    text: "Your workouts are saved only on your phone. The app has no servers and talks only to Spotify. It is free, with no purchases.",
+  },
+];
+
+const TECH = [
+  {
+    title: "Stack & UI",
+    items: [
+      "Kotlin, Jetpack Compose and Material 3, light and dark",
+      "Coroutines and StateFlow from the workout engine to the screens",
+      "Debug-only preview screens with made-up data, to check the UI without Spotify",
+    ],
+  },
+  {
+    title: "Spotify",
+    items: [
+      "Sign-in with Authorization Code and PKCE: no client secret in the app",
+      "Web API for your playlists, tracks and cover art",
+      "App Remote SDK to control playback in the Spotify app on the phone",
+      "Follows Spotify's design guidelines: logo, links back to Spotify, uncropped cover art",
+    ],
+  },
+  {
+    title: "Workout engine",
+    items: [
+      "Runs in a foreground service, so the workout keeps going with the screen off",
+      "Play and rest phases, with a volume fade at the end of each track",
+      "Beeps generated in the app, played only during the rest",
+    ],
+  },
+  {
+    title: "Storage & privacy",
+    items: [
+      "Workouts and templates in a JSON file on the phone",
+      "The Spotify sign-in in DataStore, kept out of backups",
+      "Signing out, or removing the app's access in Spotify, deletes everything",
+    ],
+  },
+];
 
 export default function DanskompisTrainingPage() {
   return (
-    <div className="page mx-auto max-w-5xl px-6 py-12">
-      {/* Hero */}
-      <section className="mb-12">
-        <p className="mb-3 inline-flex rounded-full border border-pink-200/60 bg-pink-50 px-3 py-1 text-xs font-medium uppercase tracking-[0.18em] text-pink-700">
-          Part of the &quot;Danskompis&quot; family
-        </p>
-        <h1 className="text-balance text-3xl font-semibold tracking-tight text-slate-900 md:text-4xl">
-          Danskompis – Träning
-        </h1>
-        <p className="mt-4 max-w-2xl text-balance text-sm text-slate-600 md:text-base">
-          An Android app that turns your Spotify playlists into interval-based
-          training sessions. Built for dancers, coaches, and instructors who
-          want the music to drive the workout – not the stopwatch.
-        </p>
+    <main className={s.page}>
+      <Link href="/" className={s.back}>
+        ← Triple7 Studios
+      </Link>
 
-        <div className="mt-6 flex flex-wrap items-center gap-3 text-xs">
-          <span className="inline-flex items-center gap-2 rounded-full bg-emerald-50 px-3 py-1 font-medium text-emerald-700">
-            <span className="h-2 w-2 rounded-full bg-emerald-500" />
-            Internal / beta
-          </span>
-          <span className="inline-flex items-center gap-2 rounded-full bg-slate-100 px-3 py-1 font-medium text-slate-700">
-            Kotlin · Jetpack Compose · Spotify SDK
-          </span>
-        </div>
-      </section>
-
-      <section
-        style={{
-          marginTop: "1rem",
-          padding: "0 1.5rem",
-          width: "100%",
-          boxSizing: "border-box",
-        }}
-      >
-        <div
-          style={{
-            maxWidth: "1100px",
-            margin: "0 auto",
-          }}
-        >
-          <h3
-            style={{
-              fontSize: "0.8rem",
-              fontWeight: 600,
-              textTransform: "uppercase",
-              letterSpacing: "0.08em",
-              color: "#0284c7",
-            }}
-          >
-            App screenshots
-          </h3>
-
-          <p
-            style={{
-              marginTop: "0.5rem",
-              fontSize: "1.2rem",
-              fontWeight: 600,
-            }}
-          >
-            Danskompis Träning – Spotify-powered interval workouts
+      <section className={s.hero}>
+        <Image className={s.icon} src="/danskompis-traning/icon.png" alt="" width={120} height={120} priority />
+        <div>
+          <span className={s.kicker}>Part of the Danskompis family</span>
+          <h1 className={s.title}>Danskompis Träning</h1>
+          <p className={s.lede}>
+            Train to your own music. Danskompis Träning turns your Spotify playlists into interval
+            workouts: you choose how long each track plays, how long you rest and where each track
+            starts, and the app takes care of the music, the breaks and the countdown. For your
+            own training, alone or with your dance partner.
           </p>
-
-         <div
-            style={{
-              marginTop: "2rem",
-              display: "flex",
-              flexWrap: "wrap",
-              justifyContent: "center",
-              gap: "1.5rem",
-            }}
-          >
-            {renderImage(
-              "/danskompis-traning/splash.jpeg",
-              "Danskompis Träning – Start screen",
-              "App start screen with the possibility to log in to your Premium Spotify account."
-            )}
-            {renderImage(
-              "/danskompis-traning/playlists.jpeg",
-              "Danskompis Träning – Playlists screen",
-              "Playlists screen where you select which playlist to use for the workout."
-            )}
-            {renderImage(
-              "/danskompis-traning/workoutview.jpeg",
-              "Danskompis Träning – Workout screen",
-              "The workout screen showing duration and pause selectors for each track."
-            )}
-            {renderImage(
-              "/danskompis-traning/playing.jpeg",
-              "Danskompis Träning – Song playing screen",
-              "Current song playing for the configured duration."
-            )}
-            {renderImage(
-              "/danskompis-traning/paus.jpeg",
-              "Danskompis Träning – Song pause screen",
-              "Current song paused for the set duration."
-            )}
-            {renderImage(
-              "/danskompis-traning/save.jpeg",
-              "Danskompis Träning – Save new template screen",
-              "Saving a new user template with custom duration and pause settings. If applied, it will be used for every song in the workout."
-            )}
-            {renderImage(
-              "/danskompis-traning/templates.jpeg",
-              "Danskompis Träning – Select template screen",
-              "Select predefined or user-defined templates to apply to the current workout."
-            )}
+          <div className={s.chips}>
+            <span className={s.chip}>
+              <span className={s.live} />
+              In testing
+            </span>
+            <span className={s.chip}>Android · Kotlin · Jetpack Compose</span>
+            <span className={s.chip}>Needs Spotify Premium</span>
           </div>
         </div>
       </section>
 
-      <section className="mb-12">
-        <h2 className="text-xl font-semibold text-slate-900 md:text-2xl">
-          Key features
-        </h2>
-        <p className="mt-2 max-w-2xl text-sm text-slate-600">
-          Designed to make it simple to run structured interval sessions using
-          music you already love.
+      <section>
+        <h2 className={s.sectionTitle}>Screenshots</h2>
+        <p className={s.sectionSubtitle}>
+          With made-up playlists. The app is in Swedish. Scroll sideways to see them all.
         </p>
-
-        <div className="mt-6 grid gap-6 md:grid-cols-2">
-          <FeatureCard
-            title="Connect to Spotify Premium"
-            description="Sign in with your Spotify account and pull your personal playlists directly into the app."
-          />
-          <FeatureCard
-            title="Per-track play & rest times"
-            description="Configure per-track play and pause durations, like 60/20, 90/30, or fully custom values for each song."
-          />
-          <FeatureCard
-            title="Save workouts and templates"
-            description="Store complete workouts for a specific playlist, and create generic templates that can be reused across playlists."
-          />
-          <FeatureCard
-            title="Visual progress & audio cues"
-            description="Progress bars for play and pause, plus audio cues at 60, 30, and 10 seconds remaining in the pause."
-          />
+        <div className={s.screens}>
+          {SCREENS.map((screen) => (
+            <div className={s.screen} key={screen.file}>
+              <Image
+                src={`/danskompis-traning/${screen.file}`}
+                alt={screen.alt}
+                width={SCREEN.width}
+                height={SCREEN.height}
+                sizes="220px"
+              />
+            </div>
+          ))}
         </div>
       </section>
 
-      {/* Tech + consulting angle */}
-      <section className="mb-12">
-        <h2 className="text-xl font-semibold text-slate-900 md:text-2xl">
-          Technical overview
-        </h2>
-        <p className="mt-2 max-w-3xl text-sm text-slate-600">
-          Danskompis – Träning is built as a modern Android application with a
-          focus on clean architecture, predictable state management, and smooth
-          integration with external music services.
-        </p>
-
-        <div className="mt-6 grid gap-6 md:grid-cols-2">
-          <TechBlock
-            title="Stack & UI"
-            items={[
-              "Kotlin",
-              "Jetpack Compose + Material 3",
-              "Coroutines & Flows for state",
-            ]}
-          />
-          <TechBlock
-            title="Spotify integration"
-            items={[
-              "Spotify App Remote SDK for playback",
-              "Spotify Web API for metadata & artwork",
-              "Token management via DataStore",
-            ]}
-          />
-          <TechBlock
-            title="Workout engine"
-            items={[
-              "Custom PlaylistWorkoutEngine with PLAYING/PAUSING phases",
-              "Time-driven logic with millisecond timers",
-              "Audio cues based on remaining pause time",
-            ]}
-          />
-          <TechBlock
-            title="Storage & configuration"
-            items={[
-              "JSON-based per-playlist workout configs",
-              "SharedPreferences for global templates",
-              "Reusable presets for different session styles",
-            ]}
-          />
+      <section>
+        <h2 className={s.sectionTitle}>What it does</h2>
+        <p className={s.sectionSubtitle}>The music drives the workout, not the stopwatch.</p>
+        <div className={s.grid}>
+          {FEATURES.map((feature) => (
+            <article className={`${s.panel} ${s.feature}`} key={feature.title}>
+              <span className={s.featureIcon} aria-hidden="true">
+                {feature.icon}
+              </span>
+              <div>
+                <div className={s.cardTitle}>{feature.title}</div>
+                <p className={s.cardText}>{feature.text}</p>
+              </div>
+            </article>
+          ))}
         </div>
       </section>
 
-      <section className="mb-4">
-        <h2 className="text-xl font-semibold text-slate-900 md:text-2xl">
-          Availability & current status
-        </h2>
-        <p className="mt-2 max-w-3xl text-sm text-slate-600">
-          The app is currently available in a limited internal/beta setup and
-          requires a personal Spotify Premium account to function. Due to
-          Spotify&apos;s current rules around API quotas, it has not yet been
-          released as a public Google Play listing, but is used in smaller
-          training groups and as a reference project in my consulting work.
+      <section>
+        <h2 className={s.sectionTitle}>Technical overview</h2>
+        <p className={s.sectionSubtitle}>
+          Everything runs on the phone. The app talks only to Spotify, and nothing is sent to us.
         </p>
-
-        <div className="mt-6 rounded-2xl border border-slate-200 bg-slate-50 p-5">
-          <h3 className="text-sm font-semibold text-slate-900">
-            Interested in something similar?
-          </h3>
-          <p className="mt-2 text-sm text-slate-600">
-            If you&apos;re looking to build a training app, internal tool, or
-            music-driven experience for your company, dance club, or sports
-            organisation,{" "}
-            <a className="link" href="mailto:contact@triple7.se">
-              contact us
-            </a>
-            .
-          </p>
+        <div className={s.grid}>
+          {TECH.map((block) => (
+            <article className={s.panel} key={block.title}>
+              <div className={s.cardTitle}>{block.title}</div>
+              <ul className={s.list}>
+                {block.items.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </article>
+          ))}
         </div>
+      </section>
 
-        <div className="flex flex-wrap gap-3 mt-">
-          <span className="text-xs text-slate-500">
-            <span className="font-semibold text-slate-800">
-              Triple7 Studios{" "}
-            </span>
-            · Apps, games & digital products
+      <section>
+        <h2 className={s.sectionTitle}>Status</h2>
+        <p className={s.sectionSubtitle}>In testing, and not yet on Google Play.</p>
+        <div className={s.grid}>
+          <article className={s.panel}>
+            <div className={s.cardTitle}>What you need</div>
+            <ul className={s.list}>
+              <li>An Android phone with the Spotify app</li>
+              <li>Spotify Premium</li>
+              <li>Nothing else: the app is free, with no ads and no purchases</li>
+            </ul>
+          </article>
+          <article className={s.panel}>
+            <div className={s.cardTitle}>For personal use</div>
+            <p className={s.cardText}>
+              Made for your own training, alone or with your dance partner. Not for classes,
+              gyms or dance schools, and not for playing music in public.
+            </p>
+          </article>
+        </div>
+        <div className={s.links}>
+          <span>
+            <Link className={s.link} href="/danskompis-traning/privacy">
+              Privacy policy
+            </Link>{" "}
+            <span className={s.dim}>·</span>{" "}
+            <Link className={s.link} href="/danskompis-traning/sv/privacy" hrefLang="sv">
+              Svenska
+            </Link>
           </span>
+          <span>
+            <Link className={s.link} href="/danskompis-traning/terms">
+              Terms of use
+            </Link>{" "}
+            <span className={s.dim}>·</span>{" "}
+            <Link className={s.link} href="/danskompis-traning/sv/terms" hrefLang="sv">
+              Svenska
+            </Link>
+          </span>
+          <a className={s.link} href="mailto:contact@triple7.se">
+            contact@triple7.se
+          </a>
         </div>
+        <p className={s.spotify}>
+          Danskompis Träning is not affiliated with, sponsored or endorsed by Spotify. Spotify is
+          a trademark of Spotify AB.
+        </p>
       </section>
-    </div>
-  );
-}
 
-type FeatureCardProps = {
-  title: string;
-  description: string;
-};
+      <section>
+        <h2 className={s.sectionTitle}>Interested in something similar?</h2>
+        <p className={s.sectionSubtitle}>
+          If you&apos;re looking to build an app for your company, club or organisation,{" "}
+          <a className={s.link} href="mailto:contact@triple7.se">
+            contact us
+          </a>
+          .
+        </p>
+      </section>
 
-function FeatureCard({ title, description }: FeatureCardProps) {
-  return (
-    <div className="rounded-2xl border border-slate-200 bg-white p-5">
-      <h3 className="text-sm font-semibold text-slate-900">{title}</h3>
-      <p className="mt-2 text-sm text-slate-600">{description}</p>
-    </div>
-  );
-}
-
-type TechBlockProps = {
-  title: string;
-  items: string[];
-};
-
-function TechBlock({ title, items }: TechBlockProps) {
-  return (
-    <div className="rounded-2xl border border-slate-200 bg-white p-5">
-      <h3 className="text-sm font-semibold text-slate-900">{title}</h3>
-      <ul className="mt-2 space-y-1 text-sm text-slate-600">
-        {items.map((item) => (
-          <li key={item}>• {item}</li>
-        ))}
-      </ul>
-    </div>
+      <footer className={s.footer}>Triple7 Studios · Apps, games &amp; digital products</footer>
+    </main>
   );
 }

@@ -70,14 +70,14 @@ const projects = [
     title: "Danskompis – Träning",
     role: "Creator & developer",
     description:
-      "Android workout companion that turns Spotify playlists into interval-based training sessions for dancers and coaches.",
+      "Train to your own music: turns your Spotify playlists into interval workouts, with play time, rest and start point for every track. For training alone or with your dance partner.",
     meta: "Android · Kotlin · Jetpack Compose · Spotify SDK",
     images: [
-      "/danskompis-traning/splash.jpeg",
-      "/danskompis-traning/playlists.jpeg",
-      "/danskompis-traning/playing.jpeg",
+      "/danskompis-traning/playlists.jpg",
+      "/danskompis-traning/workout.jpg",
+      "/danskompis-traning/rest.jpg",
     ],
-    thumbRatio: 9 / 16, // portrait
+    thumbRatio: 539 / 1200, // portrait, a tall phone
   },
 
   {
