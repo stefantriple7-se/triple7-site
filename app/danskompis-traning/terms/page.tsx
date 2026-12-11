@@ -18,7 +18,7 @@ export default function DanskompisTermsPage() {
       </div>
 
       <h2>Who we are</h2>
-      <p>Danskompis Träning is made by Triple7 Studios and published by Bluedeer IT AB, Olle Edfeldts väg 8, 243 93 Höör, Sweden (company reg. no. 559337-9562). These terms are an agreement between you and Bluedeer IT AB (“we”). Questions: <Email />.</p>
+      <p>Danskompis Träning is made and published by Triple7 AB (Triple7 Studios), Linerovägen 4B, 224 75 Lund, Sweden (company reg. no. 559159-7165). These terms are an agreement between you and Triple7 AB (“we”). Questions: <Email />.</p>
 
       <h2>What the app is</h2>
       <p>The app turns your own Spotify playlists into interval workouts: each track plays for a set time, followed by rest with beeps. The app is free and has no ads and no purchases.</p>

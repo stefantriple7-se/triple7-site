@@ -19,7 +19,7 @@ export default function DanskompisPrivacySvPage() {
       </div>
 
       <h2>Vem vi är</h2>
-      <p>Danskompis Träning görs av Triple7 Studios och ges ut av Bluedeer IT AB, Olle Edfeldts väg 8, 243 93 Höör (org.nr 559337-9562). Bluedeer IT AB bestämmer hur appen hanterar dina uppgifter och är därför personuppgiftsansvarig enligt dataskyddsförordningen (GDPR). ”Vi” betyder Bluedeer IT AB. Appens insamling och användning av uppgifter följer den här policyn. Frågor: <Email />.</p>
+      <p>Danskompis Träning görs och ges ut av Triple7 AB (Triple7 Studios), Linerovägen 4B, 224 75 Lund (org.nr 559159-7165). Triple7 AB bestämmer hur appen hanterar dina uppgifter och är därför personuppgiftsansvarig enligt dataskyddsförordningen (GDPR). ”Vi” betyder Triple7 AB. Appens insamling och användning av uppgifter följer den här policyn. Frågor: <Email />.</p>
 
       <h2>Inloggning med Spotify</h2>
       <p>Du loggar in på Spotifys egen inloggningssida, så vi ser aldrig ditt lösenord. Där godkänner du att appen får:</p>

@@ -12,7 +12,7 @@ export type LegalKind = "privacy" | "terms";
 
 const TEXT = {
   en: {
-    byline: "Danskompis Träning · An app from Triple7 Studios, published by Bluedeer IT AB",
+    byline: "Danskompis Träning · An app by Triple7 Studios (Triple7 AB)",
     pages: "Danskompis Träning pages",
     languages: "Language",
     privacy: "Privacy",
@@ -20,10 +20,10 @@ const TEXT = {
     spotify:
       "Danskompis Träning is not affiliated with, sponsored or endorsed by Spotify. Spotify is a trademark of Spotify AB.",
     company:
-      "Bluedeer IT AB · Olle Edfeldts väg 8, 243 93 Höör, Sweden · Org. no. 559337-9562 · VAT no. SE559337956201",
+      "Triple7 AB · Linerovägen 4B, 224 75 Lund, Sweden · Org. no. 559159-7165",
   },
   sv: {
-    byline: "Danskompis Träning · En app från Triple7 Studios, utgiven av Bluedeer IT AB",
+    byline: "Danskompis Träning · En app från Triple7 Studios (Triple7 AB)",
     pages: "Sidor om Danskompis Träning",
     languages: "Språk",
     privacy: "Integritet",
@@ -31,7 +31,7 @@ const TEXT = {
     spotify:
       "Danskompis Träning är inte kopplad till, sponsrad eller godkänd av Spotify. Spotify är ett varumärke som tillhör Spotify AB.",
     company:
-      "Bluedeer IT AB · Olle Edfeldts väg 8, 243 93 Höör · Org.nr 559337-9562 · Momsreg.nr SE559337956201",
+      "Triple7 AB · Linerovägen 4B, 224 75 Lund · Org.nr 559159-7165",
   },
 };
 

@@ -19,7 +19,7 @@ export default function DanskompisPrivacyPage() {
       </div>
 
       <h2>Who we are</h2>
-      <p>Danskompis Träning is made by Triple7 Studios and published by Bluedeer IT AB, Olle Edfeldts väg 8, 243 93 Höör, Sweden (company reg. no. 559337-9562). Bluedeer IT AB decides how the app handles your data, so it is the “controller” under the EU’s data protection law (GDPR). In this policy, “we” means Bluedeer IT AB. The app’s collection and use of data is subject to this policy. Questions: <Email />.</p>
+      <p>Danskompis Träning is made and published by Triple7 AB (Triple7 Studios), Linerovägen 4B, 224 75 Lund, Sweden (company reg. no. 559159-7165). Triple7 AB decides how the app handles your data, so it is the “controller” under the EU’s data protection law (GDPR). In this policy, “we” means Triple7 AB. The app’s collection and use of data is subject to this policy. Questions: <Email />.</p>
 
       <h2>Signing in with Spotify</h2>
       <p>You sign in on Spotify’s own sign-in page, so we never see your password. There you allow the app to:</p>
