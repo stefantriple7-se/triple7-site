@@ -272,9 +272,17 @@ export default function Home() {
         </article>
       </section>
 
+      {/* The company behind the site, as the e-commerce act (lag 2002:562) asks for. */}
       <footer className="footer">
-        <span>© {new Date().getFullYear()} Triple7 Studios</span>
-       
+        <span>© {new Date().getFullYear()} Triple7 AB (Triple7 Studios)</span>
+        <span className="dot">·</span>
+        <span>Linerovägen 4B, 224 75 Lund, Sweden</span>
+        <span className="dot">·</span>
+        <span>Org. no. 559159-7165</span>
+        <span className="dot">·</span>
+        <a className="footerLink" href="mailto:contact@triple7.se">
+          contact@triple7.se
+        </a>
       </footer>
     </main>
   );
