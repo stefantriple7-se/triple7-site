@@ -215,7 +215,10 @@ export default function CopperdeepPage() {
               In Europe, ads are personalised only if you agree, and the PRIVACY button on the title
               screen changes your choice.
             </li>
-            <li>No accounts and no sign-in. Your progress and high scores stay on your device.</li>
+            <li>
+              No accounts and no sign-in. Your progress stays on your device, and the global
+              high-score list gets only three letters and your score.
+            </li>
           </ul>
         </article>
       </section>
