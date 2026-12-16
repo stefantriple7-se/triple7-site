@@ -16,8 +16,14 @@ import s from "./legal.module.css";
 // - Premium is a Google Play one-time purchase, checked on the phone;
 // - 1.2: whether a product is opened or frozen stays on the phone, and the app may ask Google Play
 //   to show its in-app rating sheet (Play handles the rating; the app learns nothing).
+// The iPhone app (1.0 = Android 1.3, ../FridgeBuddyiOS) has its own section for what differs:
+// - SwiftData and settings in the app group container, no CloudKit, so iCloud Backup includes them;
+// - barcodes and QR codes read with AVFoundation, dates and names with Vision, all on the phone;
+// - Premium is an App Store (StoreKit 2) one-time purchase; the rating sheet is requestReview;
+// - App Check uses App Attest in release builds;
+// - no analytics SDK, but Apple passes on crash reports and usage from those who opted in.
 
-const UPDATED = "2026-11-27";
+const UPDATED = "2026-12-16";
 
 function Email() {
   return (
@@ -41,6 +47,7 @@ type PolicyText = {
   shared: [string, string, string, string];
   household: [string, string, string, string];
   purchases: [string, string];
+  iphone: [string, string, string[]];
   helpers: [string, [string, string, string], [string, string, string][], string];
   never: [string, string[]];
   legal: [string, string];
@@ -62,7 +69,7 @@ const TEXT: Record<Lang, PolicyText> = {
       "FridgeBuddy has no accounts, no ads and no tracking. What’s in your fridge stays on your phone, unless you share it with your household.",
     languages: "Language",
     byline: "FridgeBuddy · An app from Triple7 Studios, published by Bluedeer IT AB",
-    updated: "Last updated: 27 November 2026",
+    updated: "Last updated: 16 December 2026",
     lede: "FridgeBuddy has no accounts and no ads, and nothing tracks you. What’s in your fridge stays on your phone, unless you share it with your household. Otherwise only barcode numbers leave it, to look up product names, and what you choose to share with other users: names and categories.",
     who: [
       "Who we are",
@@ -118,12 +125,25 @@ const TEXT: Record<Lang, PolicyText> = {
       "Purchases and ratings",
       "FridgeBuddy Premium is a one-time purchase through Google Play, which handles the payment; we never see your card details. The app only receives Google Play’s confirmation that unlocks Premium. From version 1.2 the app now and then asks Google Play to show its own rating sheet. If you rate FridgeBuddy there, Google Play handles it; the app never learns whether or how you rated it.",
     ],
+    iphone: [
+      "On iPhone",
+      "FridgeBuddy for iPhone (from version 1.0) does everything this policy describes up to version 1.3 of the Android app, and handles your data the same way, with the same service in the EU. Only these things are different:",
+      [
+        "Backup: if iCloud Backup is on, the iPhone includes FridgeBuddy’s data in its backup to your iCloud account (or in a backup on your computer), which you control in the iPhone’s settings.",
+        "The camera: barcodes, best-before dates, product names and the QR codes of household invites are read on the iPhone with Apple’s own frameworks (AVFoundation and Vision), not with Google’s. The pictures are never saved or sent, and nothing from the scan goes to Apple.",
+        "Purchases and ratings: Premium is a one-time purchase through the App Store, which handles the payment; we never see your card details. The app only receives Apple’s confirmation that unlocks Premium. The rating sheet is the App Store’s own; the app never learns whether or how you rated it.",
+        "Checking that the app is genuine: so that only FridgeBuddy can use its service, Firebase App Check asks Apple’s App Attest to confirm that requests come from the real app on a real iPhone. Nothing about you or your fridge is part of that check.",
+        "The random ID that Firebase gives the app isn’t linked to your Apple Account either.",
+        "Crash reports: if you have chosen in the iPhone’s settings to share analytics with app developers, Apple gives us crash reports and usage figures that don’t identify you. You can turn this off in the iPhone’s privacy settings.",
+      ],
+    ],
     helpers: [
       "Who helps us run the app",
       ["Company", "What they do for us", "Where"],
       [
         ["Google (Firebase)", "Stores shared names and categories and shared households, and handles the anonymous sign-in", "EU; the sign-in also the USA"],
-        ["Google (Play services, ML Kit, Google Play)", "Reading barcodes and text on the phone, purchases and ratings", "Google’s own privacy policy applies"],
+        ["Google (Play services, ML Kit, Google Play)", "On Android: reading barcodes and text on the phone, purchases and ratings", "Google’s own privacy policy applies"],
+        ["Apple (App Store, App Attest)", "On iPhone: purchases and ratings, and checking that the app is genuine", "Apple’s own privacy policy applies"],
         ["Open Food Facts", "Product names for barcodes", "France"],
       ],
       "When data goes to the USA, it is protected by the EU–US Data Privacy Framework or the EU’s standard contractual clauses.",
@@ -164,7 +184,7 @@ const TEXT: Record<Lang, PolicyText> = {
       "FridgeBuddy har inga konton, ingen reklam och ingen spårning. Det som finns i ditt kylskåp stannar i din telefon, om du inte delar det med ditt hushåll.",
     languages: "Språk",
     byline: "FridgeBuddy · En app från Triple7 Studios, utgiven av Bluedeer IT AB",
-    updated: "Senast uppdaterad: 27 november 2026",
+    updated: "Senast uppdaterad: 16 december 2026",
     lede: "FridgeBuddy har inga konton och ingen reklam, och ingenting spårar dig. Det som finns i ditt kylskåp stannar i din telefon, om du inte delar det med ditt hushåll. Annars lämnar bara streckkodsnummer den, för att hitta varunamn, och det du väljer att dela med andra användare: namn och kategorier.",
     who: [
       "Vilka vi är",
@@ -220,12 +240,25 @@ const TEXT: Record<Lang, PolicyText> = {
       "Köp och betyg",
       "FridgeBuddy Premium är ett engångsköp via Google Play, som sköter betalningen; vi ser aldrig dina kortuppgifter. Appen får bara Google Plays bekräftelse som låser upp Premium. Från version 1.2 ber appen ibland Google Play att visa sin egen betygsruta. Om du betygsätter FridgeBuddy där sköter Google Play det; appen får aldrig veta om eller hur du betygsatt den.",
     ],
+    iphone: [
+      "På iPhone",
+      "FridgeBuddy för iPhone (från version 1.0) gör allt som policyn beskriver till och med version 1.3 av Android-appen, och hanterar dina uppgifter på samma sätt, med samma tjänst i EU. Bara det här skiljer sig:",
+      [
+        "Säkerhetskopiering: om iCloud-säkerhetskopiering är påslagen tar iPhonen med FridgeBuddys data i sin säkerhetskopia till ditt iCloud-konto (eller i en säkerhetskopia på din dator), som du styr i iPhonens inställningar.",
+        "Kameran: streckkoder, bäst före-datum, varunamn och QR-koder för hushållsinbjudningar läses i iPhonen med Apples egna ramverk (AVFoundation och Vision), inte med Googles. Bilderna sparas eller skickas aldrig, och inget från skanningen går till Apple.",
+        "Köp och betyg: Premium är ett engångsköp via App Store, som sköter betalningen; vi ser aldrig dina kortuppgifter. Appen får bara Apples bekräftelse som låser upp Premium. Betygsrutan är App Stores egen; appen får aldrig veta om eller hur du betygsatt den.",
+        "Kontroll av att appen är äkta: för att bara FridgeBuddy ska kunna använda tjänsten ber Firebase App Check Apples App Attest att bekräfta att anropen kommer från den riktiga appen på en riktig iPhone. Inget om dig eller ditt kylskåp ingår i den kontrollen.",
+        "Det slumpmässiga id som Firebase ger appen är inte heller kopplat till ditt Apple-konto.",
+        "Kraschrapporter: om du i iPhonens inställningar har valt att dela analysdata med apputvecklare ger Apple oss kraschrapporter och användningssiffror som inte identifierar dig. Det kan du stänga av i iPhonens integritetsinställningar.",
+      ],
+    ],
     helpers: [
       "Vilka som hjälper oss att driva appen",
       ["Företag", "Vad de gör åt oss", "Var"],
       [
         ["Google (Firebase)", "Lagrar delade namn och kategorier och delade hushåll, och sköter den anonyma inloggningen", "EU; inloggningen även USA"],
-        ["Google (Play-tjänster, ML Kit, Google Play)", "Läser streckkoder och text i telefonen, köpen och betygen", "Googles egen integritetspolicy gäller"],
+        ["Google (Play-tjänster, ML Kit, Google Play)", "På Android: läser streckkoder och text i telefonen, köpen och betygen", "Googles egen integritetspolicy gäller"],
+        ["Apple (App Store, App Attest)", "På iPhone: köpen och betygen, och kontrollen av att appen är äkta", "Apples egen integritetspolicy gäller"],
         ["Open Food Facts", "Varunamn utifrån streckkoder", "Frankrike"],
       ],
       "När data går till USA skyddas den av EU–US Data Privacy Framework eller EU:s standardavtalsklausuler.",
@@ -266,7 +299,7 @@ const TEXT: Record<Lang, PolicyText> = {
       "FridgeBuddy hat keine Konten, keine Werbung und kein Tracking. Was in deinem Kühlschrank ist, bleibt auf deinem Handy – außer du teilst es mit deinem Haushalt.",
     languages: "Sprache",
     byline: "FridgeBuddy · Eine App von Triple7 Studios, herausgegeben von Bluedeer IT AB",
-    updated: "Zuletzt aktualisiert: 27. November 2026",
+    updated: "Zuletzt aktualisiert: 16. Dezember 2026",
     lede: "FridgeBuddy hat keine Konten und keine Werbung, und nichts verfolgt dich. Was in deinem Kühlschrank ist, bleibt auf deinem Handy – außer du teilst es mit deinem Haushalt. Sonst verlassen es nur Strichcodenummern, um Produktnamen nachzuschlagen, und was du mit anderen Nutzern teilen möchtest: Namen und Kategorien.",
     who: [
       "Wer wir sind",
@@ -323,12 +356,25 @@ const TEXT: Record<Lang, PolicyText> = {
       "Käufe und Bewertungen",
       "FridgeBuddy Premium ist ein einmaliger Kauf über Google Play, das die Zahlung abwickelt; deine Kartendaten sehen wir nie. Die App erhält nur die Bestätigung von Google Play, die Premium freischaltet. Ab Version 1.2 bittet die App Google Play ab und zu, sein eigenes Bewertungsfenster zu zeigen. Bewertest du FridgeBuddy dort, übernimmt das Google Play; die App erfährt nie, ob oder wie du bewertet hast.",
     ],
+    iphone: [
+      "Auf dem iPhone",
+      "FridgeBuddy für das iPhone (ab Version 1.0) kann alles, was diese Erklärung bis Version 1.3 der Android-App beschreibt, und geht genauso mit deinen Daten um, mit demselben Dienst in der EU. Nur das hier ist anders:",
+      [
+        "Sicherung: Ist die iCloud-Sicherung aktiviert, nimmt das iPhone die Daten von FridgeBuddy in seine Sicherung in deinem iCloud-Konto auf (oder in eine Sicherung auf deinem Computer), die du in den Einstellungen des iPhones steuerst.",
+        "Kamera: Strichcodes, Mindesthaltbarkeitsdaten, Produktnamen und die QR-Codes von Haushaltseinladungen werden auf dem iPhone mit Apples eigenen Frameworks (AVFoundation und Vision) gelesen, nicht mit denen von Google. Die Bilder werden nie gespeichert oder gesendet, und nichts vom Scannen geht an Apple.",
+        "Käufe und Bewertungen: Premium ist ein einmaliger Kauf über den App Store, der die Zahlung abwickelt; deine Kartendaten sehen wir nie. Die App erhält nur Apples Bestätigung, die Premium freischaltet. Das Bewertungsfenster ist das des App Store; die App erfährt nie, ob oder wie du bewertet hast.",
+        "Prüfung, ob die App echt ist: Damit nur FridgeBuddy den Dienst nutzen kann, lässt Firebase App Check von Apples App Attest bestätigen, dass Anfragen von der echten App auf einem echten iPhone kommen. Nichts über dich oder deinen Kühlschrank ist Teil dieser Prüfung.",
+        "Die zufällige ID, die Firebase der App gibt, ist auch nicht mit deinem Apple Account verknüpft.",
+        "Absturzberichte: Hast du in den Einstellungen des iPhones gewählt, Analysedaten mit App-Entwicklern zu teilen, gibt Apple uns Absturzberichte und Nutzungszahlen, die dich nicht identifizieren. Das kannst du in den Datenschutzeinstellungen des iPhones abschalten.",
+      ],
+    ],
     helpers: [
       "Wer uns beim Betrieb der App hilft",
       ["Unternehmen", "Was sie für uns tun", "Wo"],
       [
         ["Google (Firebase)", "Speichert geteilte Namen und Kategorien und geteilte Haushalte und übernimmt die anonyme Anmeldung", "EU; die Anmeldung auch USA"],
-        ["Google (Play-Dienste, ML Kit, Google Play)", "Lesen von Strichcodes und Text auf dem Handy, Käufe und Bewertungen", "Es gilt Googles eigene Datenschutzerklärung"],
+        ["Google (Play-Dienste, ML Kit, Google Play)", "Unter Android: Lesen von Strichcodes und Text auf dem Handy, Käufe und Bewertungen", "Es gilt Googles eigene Datenschutzerklärung"],
+        ["Apple (App Store, App Attest)", "Auf dem iPhone: Käufe und Bewertungen und die Prüfung, ob die App echt ist", "Es gilt Apples eigene Datenschutzrichtlinie"],
         ["Open Food Facts", "Produktnamen zu Strichcodes", "Frankreich"],
       ],
       "Gehen Daten in die USA, sind sie durch das EU-US Data Privacy Framework oder die Standardvertragsklauseln der EU geschützt.",
@@ -369,7 +415,7 @@ const TEXT: Record<Lang, PolicyText> = {
       "FridgeBuddy n’a ni compte, ni publicité, ni suivi. Le contenu de votre frigo reste sur votre téléphone, sauf si vous le partagez avec votre foyer.",
     languages: "Langue",
     byline: "FridgeBuddy · Une application de Triple7 Studios, publiée par Bluedeer IT AB",
-    updated: "Dernière mise à jour : 27 novembre 2026",
+    updated: "Dernière mise à jour : 16 décembre 2026",
     lede: "FridgeBuddy n’a ni compte ni publicité, et rien ne vous suit. Le contenu de votre frigo reste sur votre téléphone, sauf si vous le partagez avec votre foyer. Sinon, seuls les numéros de code-barres en sortent, pour trouver le nom des produits, ainsi que ce que vous choisissez de partager avec d’autres utilisateurs : noms et catégories.",
     who: [
       "Qui sommes-nous",
@@ -429,12 +475,25 @@ const TEXT: Record<Lang, PolicyText> = {
       "Achats et notes",
       "FridgeBuddy Premium est un achat unique via Google Play, qui gère le paiement ; nous ne voyons jamais vos données de carte. L’application reçoit seulement la confirmation de Google Play qui débloque Premium. Depuis la version 1.2, l’application demande de temps en temps à Google Play d’afficher sa propre fenêtre de notation. Si vous y notez FridgeBuddy, Google Play s’en charge ; l’application ne sait jamais si ni comment vous l’avez notée.",
     ],
+    iphone: [
+      "Sur iPhone",
+      "FridgeBuddy pour iPhone (à partir de la version 1.0) fait tout ce que cette politique décrit jusqu’à la version 1.3 de l’application Android, et traite vos données de la même façon, avec le même service dans l’UE. Seuls ces points diffèrent :",
+      [
+        "Sauvegarde : si la sauvegarde iCloud est activée, l’iPhone inclut les données de FridgeBuddy dans sa sauvegarde sur votre compte iCloud (ou dans une sauvegarde sur votre ordinateur), que vous gérez dans les réglages de l’iPhone.",
+        "L’appareil photo : les codes-barres, les dates de péremption, les noms de produits et les QR codes des invitations de foyer sont lus sur l’iPhone avec les frameworks d’Apple (AVFoundation et Vision), et non avec ceux de Google. Les images ne sont jamais enregistrées ni envoyées, et rien du scan n’est transmis à Apple.",
+        "Achats et notes : Premium est un achat unique via l’App Store, qui gère le paiement ; nous ne voyons jamais vos données de carte. L’application reçoit seulement la confirmation d’Apple qui débloque Premium. La fenêtre de notation est celle de l’App Store ; l’application ne sait jamais si ni comment vous l’avez notée.",
+        "Vérification que l’application est authentique : pour que seul FridgeBuddy puisse utiliser son service, Firebase App Check demande à App Attest d’Apple de confirmer que les requêtes viennent de la vraie application sur un vrai iPhone. Rien sur vous ni sur votre frigo ne fait partie de cette vérification.",
+        "L’identifiant aléatoire que Firebase attribue à l’application n’est pas non plus lié à votre compte Apple.",
+        "Rapports de plantage : si vous avez choisi, dans les réglages de l’iPhone, de partager les données d’analyse avec les développeurs d’apps, Apple nous transmet des rapports de plantage et des chiffres d’utilisation qui ne vous identifient pas. Vous pouvez le désactiver dans les réglages de confidentialité de l’iPhone.",
+      ],
+    ],
     helpers: [
       "Qui nous aide à faire fonctionner l’application",
       ["Entreprise", "Ce qu’elle fait pour nous", "Où"],
       [
         ["Google (Firebase)", "Stocke les noms et catégories partagés et les foyers partagés, et gère la connexion anonyme", "UE ; la connexion aussi aux États-Unis"],
-        ["Google (services Google Play, ML Kit, Google Play)", "Lecture des codes-barres et du texte sur le téléphone, achats et notes", "Les règles de confidentialité de Google s’appliquent"],
+        ["Google (services Google Play, ML Kit, Google Play)", "Sur Android : lecture des codes-barres et du texte sur le téléphone, achats et notes", "Les règles de confidentialité de Google s’appliquent"],
+        ["Apple (App Store, App Attest)", "Sur iPhone : achats et notes, et vérification que l’application est authentique", "Les règles de confidentialité d’Apple s’appliquent"],
         ["Open Food Facts", "Noms de produits à partir des codes-barres", "France"],
       ],
       "Lorsque des données vont aux États-Unis, elles sont protégées par le Data Privacy Framework UE–États-Unis ou par les clauses contractuelles types de l’UE.",
@@ -476,7 +535,7 @@ const TEXT: Record<Lang, PolicyText> = {
       "FridgeBuddy no tiene cuentas, ni anuncios, ni seguimiento. Lo que hay en tu nevera se queda en tu teléfono, salvo que lo compartas con tu hogar.",
     languages: "Idioma",
     byline: "FridgeBuddy · Una app de Triple7 Studios, publicada por Bluedeer IT AB",
-    updated: "Última actualización: 27 de noviembre de 2026",
+    updated: "Última actualización: 16 de diciembre de 2026",
     lede: "FridgeBuddy no tiene cuentas ni anuncios, y nada te sigue. Lo que hay en tu nevera se queda en tu teléfono, salvo que lo compartas con tu hogar. Si no, solo salen de él los números de código de barras, para buscar nombres de productos, y lo que decides compartir con otros usuarios: nombres y categorías.",
     who: [
       "Quiénes somos",
@@ -534,12 +593,25 @@ const TEXT: Record<Lang, PolicyText> = {
       "Compras y valoraciones",
       "FridgeBuddy Premium es una compra única a través de Google Play, que gestiona el pago; nunca vemos los datos de tu tarjeta. La app solo recibe la confirmación de Google Play que desbloquea Premium. Desde la versión 1.2, la app pide de vez en cuando a Google Play que muestre su propia ventana de valoración. Si valoras FridgeBuddy ahí, lo gestiona Google Play; la app nunca sabe si la has valorado ni cómo.",
     ],
+    iphone: [
+      "En iPhone",
+      "FridgeBuddy para iPhone (desde la versión 1.0) hace todo lo que esta política describe hasta la versión 1.3 de la app de Android, y trata tus datos de la misma forma, con el mismo servicio en la UE. Solo cambia esto:",
+      [
+        "Copia de seguridad: si la copia de seguridad de iCloud está activada, el iPhone incluye los datos de FridgeBuddy en su copia en tu cuenta de iCloud (o en una copia en tu ordenador), que controlas en los ajustes del iPhone.",
+        "La cámara: los códigos de barras, las fechas, los nombres de productos y los códigos QR de las invitaciones al hogar se leen en el iPhone con los frameworks propios de Apple (AVFoundation y Vision), no con los de Google. Las imágenes nunca se guardan ni se envían, y nada del escaneo va a Apple.",
+        "Compras y valoraciones: Premium es una compra única a través del App Store, que gestiona el pago; nunca vemos los datos de tu tarjeta. La app solo recibe la confirmación de Apple que desbloquea Premium. La ventana de valoración es la del App Store; la app nunca sabe si la has valorado ni cómo.",
+        "Comprobar que la app es auténtica: para que solo FridgeBuddy pueda usar su servicio, Firebase App Check pide a App Attest de Apple que confirme que las peticiones vienen de la app real en un iPhone real. Nada sobre ti ni sobre tu nevera forma parte de esa comprobación.",
+        "El identificador aleatorio que Firebase asigna a la app tampoco está vinculado a tu cuenta de Apple.",
+        "Informes de fallos: si en los ajustes del iPhone has elegido compartir datos de análisis con los desarrolladores de apps, Apple nos da informes de fallos y cifras de uso que no te identifican. Puedes desactivarlo en los ajustes de privacidad del iPhone.",
+      ],
+    ],
     helpers: [
       "Quién nos ayuda a hacer funcionar la app",
       ["Empresa", "Qué hace por nosotros", "Dónde"],
       [
         ["Google (Firebase)", "Guarda los nombres y categorías compartidos y los hogares compartidos, y gestiona el inicio de sesión anónimo", "UE; el inicio de sesión también EE. UU."],
-        ["Google (servicios de Google Play, ML Kit, Google Play)", "Lectura de códigos de barras y texto en el teléfono, compras y valoraciones", "Se aplica la política de privacidad de Google"],
+        ["Google (servicios de Google Play, ML Kit, Google Play)", "En Android: lectura de códigos de barras y texto en el teléfono, compras y valoraciones", "Se aplica la política de privacidad de Google"],
+        ["Apple (App Store, App Attest)", "En iPhone: compras y valoraciones, y comprobar que la app es auténtica", "Se aplica la política de privacidad de Apple"],
         ["Open Food Facts", "Nombres de productos a partir de códigos de barras", "Francia"],
       ],
       "Cuando los datos van a Estados Unidos, están protegidos por el Marco de Privacidad de Datos UE-EE. UU. o por las cláusulas contractuales tipo de la UE.",
@@ -580,7 +652,7 @@ const TEXT: Record<Lang, PolicyText> = {
       "FridgeBuddy har ingen konti, ingen reklamer og ingen sporing. Det, der er i dit køleskab, bliver på din telefon, medmindre du deler det med din husstand.",
     languages: "Sprog",
     byline: "FridgeBuddy · En app fra Triple7 Studios, udgivet af Bluedeer IT AB",
-    updated: "Sidst opdateret: 27. november 2026",
+    updated: "Sidst opdateret: 16. december 2026",
     lede: "FridgeBuddy har ingen konti og ingen reklamer, og intet sporer dig. Det, der er i dit køleskab, bliver på din telefon, medmindre du deler det med din husstand. Ellers forlader kun stregkodenumre den, for at finde varenavne, og det, du vælger at dele med andre brugere: navne og kategorier.",
     who: [
       "Hvem vi er",
@@ -636,12 +708,25 @@ const TEXT: Record<Lang, PolicyText> = {
       "Køb og bedømmelser",
       "FridgeBuddy Premium er et engangskøb via Google Play, som står for betalingen; vi ser aldrig dine kortoplysninger. Appen får kun Google Plays bekræftelse, som låser Premium op. Fra version 1.2 beder appen af og til Google Play om at vise sit eget bedømmelsesvindue. Bedømmer du FridgeBuddy der, står Google Play for det; appen får aldrig at vide, om eller hvordan du har bedømt den.",
     ],
+    iphone: [
+      "På iPhone",
+      "FridgeBuddy til iPhone (fra version 1.0) kan alt det, som politikken beskriver til og med version 1.3 af Android-appen, og behandler dine data på samme måde, med den samme tjeneste i EU. Kun dette er anderledes:",
+      [
+        "Backup: Hvis iCloud-backup er slået til, tager iPhonen FridgeBuddys data med i sin backup til din iCloud-konto (eller i en backup på din computer), som du styrer i iPhonens indstillinger.",
+        "Kameraet: Stregkoder, bedst før-datoer, varenavne og QR-koder til husstandsinvitationer læses på iPhonen med Apples egne frameworks (AVFoundation og Vision), ikke med Googles. Billederne gemmes eller sendes aldrig, og intet fra scanningen går til Apple.",
+        "Køb og bedømmelser: Premium er et engangskøb via App Store, som står for betalingen; vi ser aldrig dine kortoplysninger. Appen får kun Apples bekræftelse, som låser Premium op. Bedømmelsesvinduet er App Stores eget; appen får aldrig at vide, om eller hvordan du har bedømt den.",
+        "Kontrol af, at appen er ægte: For at kun FridgeBuddy kan bruge tjenesten, beder Firebase App Check Apples App Attest om at bekræfte, at forespørgslerne kommer fra den rigtige app på en rigtig iPhone. Intet om dig eller dit køleskab indgår i den kontrol.",
+        "Det tilfældige id, som Firebase giver appen, er heller ikke knyttet til din Apple-konto.",
+        "Nedbrudsrapporter: Hvis du i iPhonens indstillinger har valgt at dele analysedata med appudviklere, giver Apple os nedbrudsrapporter og brugstal, som ikke identificerer dig. Det kan du slå fra i iPhonens privatlivsindstillinger.",
+      ],
+    ],
     helpers: [
       "Hvem hjælper os med at drive appen",
       ["Virksomhed", "Hvad de gør for os", "Hvor"],
       [
         ["Google (Firebase)", "Gemmer delte navne og kategorier og delte husstande og håndterer det anonyme login", "EU; login også USA"],
-        ["Google (Play-tjenester, ML Kit, Google Play)", "Læser stregkoder og tekst på telefonen, køb og bedømmelser", "Googles egen privatlivspolitik gælder"],
+        ["Google (Play-tjenester, ML Kit, Google Play)", "På Android: læser stregkoder og tekst på telefonen, køb og bedømmelser", "Googles egen privatlivspolitik gælder"],
+        ["Apple (App Store, App Attest)", "På iPhone: køb og bedømmelser og kontrollen af, at appen er ægte", "Apples egen privatlivspolitik gælder"],
         ["Open Food Facts", "Varenavne ud fra stregkoder", "Frankrig"],
       ],
       "Når data går til USA, er de beskyttet af EU-US Data Privacy Framework eller EU’s standardkontraktbestemmelser.",
@@ -682,7 +767,7 @@ const TEXT: Record<Lang, PolicyText> = {
       "FridgeBuddy har ingen kontoer, ingen reklame og ingen sporing. Det som er i kjøleskapet ditt, blir på telefonen din, med mindre du deler det med husstanden din.",
     languages: "Språk",
     byline: "FridgeBuddy · En app fra Triple7 Studios, utgitt av Bluedeer IT AB",
-    updated: "Sist oppdatert: 27. november 2026",
+    updated: "Sist oppdatert: 16. desember 2026",
     lede: "FridgeBuddy har ingen kontoer og ingen reklame, og ingenting sporer deg. Det som er i kjøleskapet ditt, blir på telefonen din, med mindre du deler det med husstanden din. Ellers forlater bare strekkodenumre den, for å finne varenavn, og det du velger å dele med andre brukere: navn og kategorier.",
     who: [
       "Hvem vi er",
@@ -738,12 +823,25 @@ const TEXT: Record<Lang, PolicyText> = {
       "Kjøp og vurderinger",
       "FridgeBuddy Premium er et engangskjøp via Google Play, som håndterer betalingen; vi ser aldri kortopplysningene dine. Appen får bare Google Plays bekreftelse som låser opp Premium. Fra versjon 1.2 ber appen av og til Google Play om å vise sitt eget vurderingsvindu. Vurderer du FridgeBuddy der, håndterer Google Play det; appen får aldri vite om eller hvordan du har vurdert den.",
     ],
+    iphone: [
+      "På iPhone",
+      "FridgeBuddy for iPhone (fra versjon 1.0) kan alt det erklæringen beskriver til og med versjon 1.3 av Android-appen, og behandler dataene dine på samme måte, med den samme tjenesten i EU. Bare dette er annerledes:",
+      [
+        "Sikkerhetskopi: Hvis iCloud-sikkerhetskopi er slått på, tar iPhonen med FridgeBuddys data i sikkerhetskopien til iCloud-kontoen din (eller i en sikkerhetskopi på datamaskinen din), som du styrer i iPhonens innstillinger.",
+        "Kameraet: Strekkoder, best før-datoer, varenavn og QR-koder for husstandsinvitasjoner leses på iPhonen med Apples egne rammeverk (AVFoundation og Vision), ikke med Googles. Bildene lagres eller sendes aldri, og ingenting fra skanningen går til Apple.",
+        "Kjøp og vurderinger: Premium er et engangskjøp via App Store, som håndterer betalingen; vi ser aldri kortopplysningene dine. Appen får bare Apples bekreftelse som låser opp Premium. Vurderingsvinduet er App Stores eget; appen får aldri vite om eller hvordan du har vurdert den.",
+        "Kontroll av at appen er ekte: For at bare FridgeBuddy skal kunne bruke tjenesten, ber Firebase App Check Apples App Attest om å bekrefte at forespørslene kommer fra den ekte appen på en ekte iPhone. Ingenting om deg eller kjøleskapet ditt inngår i den kontrollen.",
+        "Den tilfeldige ID-en som Firebase gir appen, er heller ikke knyttet til Apple-kontoen din.",
+        "Krasjrapporter: Hvis du i iPhonens innstillinger har valgt å dele analysedata med apputviklere, gir Apple oss krasjrapporter og brukstall som ikke identifiserer deg. Det kan du slå av i iPhonens personverninnstillinger.",
+      ],
+    ],
     helpers: [
       "Hvem som hjelper oss å drive appen",
       ["Selskap", "Hva de gjør for oss", "Hvor"],
       [
         ["Google (Firebase)", "Lagrer delte navn og kategorier og delte husstander, og håndterer den anonyme innloggingen", "EU; innloggingen også USA"],
-        ["Google (Play-tjenester, ML Kit, Google Play)", "Leser strekkoder og tekst på telefonen, kjøp og vurderinger", "Googles egne personvernregler gjelder"],
+        ["Google (Play-tjenester, ML Kit, Google Play)", "På Android: leser strekkoder og tekst på telefonen, kjøp og vurderinger", "Googles egne personvernregler gjelder"],
+        ["Apple (App Store, App Attest)", "På iPhone: kjøp og vurderinger, og kontrollen av at appen er ekte", "Apples egne personvernregler gjelder"],
         ["Open Food Facts", "Varenavn ut fra strekkoder", "Frankrike"],
       ],
       "Når data går til USA, er de beskyttet av EU–US Data Privacy Framework eller EUs standardkontraktsklausuler.",
@@ -819,6 +917,14 @@ function Body({ t }: { t: PolicyText }) {
 
       <h2>{t.purchases[0]}</h2>
       <p>{t.purchases[1]}</p>
+
+      <h2>{t.iphone[0]}</h2>
+      <p>{t.iphone[1]}</p>
+      <ul>
+        {t.iphone[2].map((item) => (
+          <li key={item}>{item}</li>
+        ))}
+      </ul>
 
       <h2>{t.helpers[0]}</h2>
       <div className={s.tableWrap}>
