@@ -4,8 +4,9 @@ import Link from "next/link";
 import s from "./fridgebuddy.module.css";
 
 const GOOGLE_PLAY = "https://play.google.com/store/apps/details?id=se.triple7.fridgebuddy";
+const APP_STORE = "https://apps.apple.com/app/id6841609496";
 
-// The fridge and the household come from version 1.3, the rest from 1.2: most on a Pixel 8 Pro
+// The screenshots are from the Android app. The fridge and the household come from version 1.3, the rest from 1.2: most on a Pixel 8 Pro
 // emulator with demo data (540x1202 after scaling), the barcode and date scans on a Galaxy S24
 // with a real package (status bar cropped off, 540x1115), and the reminder from the emulator's
 // notification shade, cut off below FridgeBuddy's notifications (540x721).
@@ -13,7 +14,7 @@ const GOOGLE_PLAY = "https://play.google.com/store/apps/details?id=se.triple7.fr
 export const metadata: Metadata = {
   title: "FridgeBuddy – Triple7 Studios",
   description:
-    "Keep track of what's in your fridge and eat it before it goes off. Sorted by best-before date, with a daily reminder, barcode and date scanning, a shopping list, and sharing with your household.",
+    "Keep track of what's in your fridge and eat it before it goes off. Sorted by best-before date, with a daily reminder, barcode and date scanning, a shopping list, and sharing with your household. For iPhone and Android.",
 };
 
 const EMULATOR = { width: 540, height: 1202 };
@@ -38,7 +39,7 @@ const FEATURES = [
   {
     icon: "👥",
     title: "Shared with your household",
-    text: "Everyone in the household sees the same fridge and shopping list, and changes show up on everyone's phone right away. Up to six people, invited with a code or a QR code.",
+    text: "Everyone in the household sees the same fridge and shopping list, and changes show up on everyone's phone right away, iPhone or Android. Up to six people, invited with a code or a QR code.",
   },
   {
     icon: "🗓️",
@@ -86,15 +87,15 @@ const TECH = [
   {
     title: "Stack & platform",
     items: [
-      "Kotlin, Jetpack Compose and Material 3",
-      "Room database with tested migrations; Navigation 3",
-      "Glance widget; WorkManager for the daily reminder",
+      "Android: Kotlin, Jetpack Compose and Material 3",
+      "Room database with tested migrations; Navigation 3; a Glance widget; WorkManager for the daily reminder",
+      "iPhone: Swift, SwiftUI and SwiftData, with a WidgetKit widget and StoreKit 2",
     ],
   },
   {
     title: "Scanning",
     items: [
-      "Barcodes and dates read on the phone with CameraX and ML Kit",
+      "Barcodes and dates read on the phone: CameraX and ML Kit on Android, AVFoundation and Vision on iPhone",
       "A barcode counts only when several frames agree, so a misread never gets through",
       "Its own date parser, tested against photos and recorded scans of real packaging",
     ],
@@ -104,6 +105,7 @@ const TECH = [
     items: [
       "Each phone keeps its own database; a sync layer mirrors it to Cloud Firestore in the EU",
       "Works offline: changes wait on the phone and sync when it's back online",
+      "iPhones and Android phones share the same households",
       "Anonymous sign-in, App Check, and security rules tested against the Firebase emulator",
     ],
   },
@@ -140,7 +142,11 @@ export default function FridgeBuddyPage() {
               <span className={s.live} />
               Google Play
             </a>
-            <span className={s.chip}>Android · Kotlin · Jetpack Compose</span>
+            <a className={s.chip} href={APP_STORE} target="_blank" rel="noreferrer">
+              <span className={s.live} />
+              App Store
+            </a>
+            <span className={s.chip}>Android &amp; iOS · Kotlin · Swift</span>
             <span className={s.chip}>7 languages</span>
           </div>
         </div>
@@ -227,10 +233,15 @@ export default function FridgeBuddyPage() {
 
       <section>
         <h2 className={s.sectionTitle}>Get FridgeBuddy</h2>
-        <p className={s.sectionSubtitle}>On Google Play, published by Bluedeer IT AB.</p>
+        <p className={s.sectionSubtitle}>
+          On Google Play and the App Store, published by Bluedeer IT AB.
+        </p>
         <div className={s.stores}>
           <a className={s.storeBadge} href={GOOGLE_PLAY} target="_blank" rel="noreferrer">
             <Image src="/googleplay.png" alt="Get it on Google Play" width={182} height={54} />
+          </a>
+          <a className={s.storeButton} href={APP_STORE} target="_blank" rel="noreferrer">
+            Download on the App Store
           </a>
         </div>
         <div className={s.links}>

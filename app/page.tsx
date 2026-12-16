@@ -55,7 +55,7 @@ const projects = [
     role: "Creator & developer",
     description:
       "Keep track of what's in your fridge and eat it before it goes off. Sorted by best-before date, with a daily reminder, barcode and date scanning, a shopping list, food waste statistics, and sharing with your household.",
-    meta: "Android · Kotlin · Jetpack Compose",
+    meta: "Android & iOS · Kotlin · Swift",
     images: [
       "/fridgebuddy/screens/fridge.jpg",
       "/fridgebuddy/screens/date.jpg",
@@ -63,6 +63,7 @@ const projects = [
     ],
     thumbRatio: 540 / 1202, // portrait, a tall phone
     storeHref: "https://play.google.com/store/apps/details?id=se.triple7.fridgebuddy",
+    appStoreHref: "https://apps.apple.com/app/id6841609496",
   },
 
   {

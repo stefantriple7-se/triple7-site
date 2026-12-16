@@ -12,6 +12,7 @@ import j from "./join.module.css";
 // The page shows the code and how to join; it is in the visitor's language, or ?lang=xx.
 
 const GOOGLE_PLAY = "https://play.google.com/store/apps/details?id=se.triple7.fridgebuddy";
+const APP_STORE = "https://apps.apple.com/app/id6841609496";
 
 /** The app's invite codes: six letters and digits without look-alikes (see backend/firestore.rules). */
 const CODE = /^[A-HJKMNP-Z2-9]{6}$/;
@@ -24,7 +25,8 @@ type JoinText = {
   noCode: string;
   steps: [string, string, string];
   note: string;
-  getApp: string;
+  googlePlay: string;
+  appStore: string;
   languages: string;
 };
 
@@ -32,106 +34,113 @@ const TEXT: Record<Lang, JoinText> = {
   en: {
     title: "Join a household in FridgeBuddy",
     heading: "An invitation to share a fridge",
-    lede: "Someone has invited you to their household in FridgeBuddy: the same fridge and shopping list on everyone’s phone.",
+    lede: "Someone has invited you to their household in FridgeBuddy: the same fridge and shopping list on everyone’s phone, iPhone or Android.",
     codeLabel: "Your invite code",
     noCode: "Ask someone in the household for a code, then:",
     steps: [
-      "Get FridgeBuddy from Google Play.",
+      "Get FridgeBuddy from the App Store or Google Play.",
       "Open Settings → Share with your household → Join with a code.",
       "Type the code, or scan the QR code on their phone.",
     ],
     note: "The code works for 48 hours after it was made. Joining is free; what you already have in the app is added to the household’s.",
-    getApp: "Get it on Google Play",
+    googlePlay: "Get it on Google Play",
+    appStore: "Download on the App Store",
     languages: "Language",
   },
   sv: {
     title: "Gå med i ett hushåll i FridgeBuddy",
     heading: "En inbjudan att dela kylskåp",
-    lede: "Någon har bjudit in dig till sitt hushåll i FridgeBuddy: samma kylskåp och inköpslista på allas telefoner.",
+    lede: "Någon har bjudit in dig till sitt hushåll i FridgeBuddy: samma kylskåp och inköpslista på allas telefoner, iPhone som Android.",
     codeLabel: "Din inbjudningskod",
     noCode: "Be någon i hushållet om en kod, och gör sedan så här:",
     steps: [
-      "Hämta FridgeBuddy på Google Play.",
+      "Hämta FridgeBuddy i App Store eller på Google Play.",
       "Öppna Inställningar → Dela med hushållet → Gå med med en kod.",
       "Skriv koden, eller skanna QR-koden på deras telefon.",
     ],
     note: "Koden gäller i 48 timmar från att den skapades. Att gå med är gratis; det du redan har i appen läggs ihop med hushållets.",
-    getApp: "Hämta på Google Play",
+    googlePlay: "Hämta på Google Play",
+    appStore: "Hämta i App Store",
     languages: "Språk",
   },
   de: {
     title: "Einem Haushalt in FridgeBuddy beitreten",
     heading: "Eine Einladung, einen Kühlschrank zu teilen",
-    lede: "Jemand hat dich in seinen Haushalt in FridgeBuddy eingeladen: derselbe Kühlschrank und dieselbe Einkaufsliste auf allen Handys.",
+    lede: "Jemand hat dich in seinen Haushalt in FridgeBuddy eingeladen: derselbe Kühlschrank und dieselbe Einkaufsliste auf allen Handys, ob iPhone oder Android.",
     codeLabel: "Dein Einladungscode",
     noCode: "Bitte jemanden im Haushalt um einen Code, dann:",
     steps: [
-      "Hol dir FridgeBuddy bei Google Play.",
+      "Hol dir FridgeBuddy im App Store oder bei Google Play.",
       "Öffne Einstellungen → Mit dem Haushalt teilen → Mit Code beitreten.",
       "Gib den Code ein oder scanne den QR-Code auf dem anderen Handy.",
     ],
     note: "Der Code gilt 48 Stunden ab seiner Erstellung. Beitreten ist kostenlos; was du schon in der App hast, wird mit dem Haushalt zusammengeführt.",
-    getApp: "Bei Google Play holen",
+    googlePlay: "Bei Google Play holen",
+    appStore: "Laden im App Store",
     languages: "Sprache",
   },
   fr: {
     title: "Rejoindre un foyer dans FridgeBuddy",
     heading: "Une invitation à partager un frigo",
-    lede: "Quelqu’un vous invite dans son foyer sur FridgeBuddy : le même frigo et la même liste de courses sur tous les téléphones.",
+    lede: "Quelqu’un vous invite dans son foyer sur FridgeBuddy : le même frigo et la même liste de courses sur tous les téléphones, iPhone comme Android.",
     codeLabel: "Votre code d’invitation",
     noCode: "Demandez un code à quelqu’un du foyer, puis :",
     steps: [
-      "Téléchargez FridgeBuddy sur Google Play.",
+      "Téléchargez FridgeBuddy sur l’App Store ou Google Play.",
       "Ouvrez Paramètres → Partager avec votre foyer → Rejoindre avec un code.",
       "Saisissez le code, ou scannez le QR code sur son téléphone.",
     ],
     note: "Le code est valable 48 heures après sa création. Rejoindre est gratuit ; ce que vous avez déjà dans l’appli est ajouté à celui du foyer.",
-    getApp: "Disponible sur Google Play",
+    googlePlay: "Disponible sur Google Play",
+    appStore: "Télécharger dans l’App Store",
     languages: "Langue",
   },
   es: {
     title: "Unirse a un hogar en FridgeBuddy",
     heading: "Una invitación a compartir nevera",
-    lede: "Alguien te ha invitado a su hogar en FridgeBuddy: la misma nevera y la misma lista de la compra en los móviles de todos.",
+    lede: "Alguien te ha invitado a su hogar en FridgeBuddy: la misma nevera y la misma lista de la compra en los móviles de todos, sean iPhone o Android.",
     codeLabel: "Tu código de invitación",
     noCode: "Pide un código a alguien del hogar y luego:",
     steps: [
-      "Descarga FridgeBuddy en Google Play.",
+      "Descarga FridgeBuddy en el App Store o en Google Play.",
       "Abre Ajustes → Compartir con tu hogar → Unirse con un código.",
       "Escribe el código o escanea el código QR de su móvil.",
     ],
     note: "El código vale durante 48 horas desde que se creó. Unirse es gratis; lo que ya tienes en la app se suma a lo del hogar.",
-    getApp: "Disponible en Google Play",
+    googlePlay: "Disponible en Google Play",
+    appStore: "Descargar en el App Store",
     languages: "Idioma",
   },
   da: {
     title: "Deltag i en husstand i FridgeBuddy",
     heading: "En invitation til at dele køleskab",
-    lede: "Nogen har inviteret dig til deres husstand i FridgeBuddy: det samme køleskab og den samme indkøbsliste på alles telefoner.",
+    lede: "Nogen har inviteret dig til deres husstand i FridgeBuddy: det samme køleskab og den samme indkøbsliste på alles telefoner, både iPhone og Android.",
     codeLabel: "Din invitationskode",
     noCode: "Bed en i husstanden om en kode, og gør så sådan her:",
     steps: [
-      "Hent FridgeBuddy i Google Play.",
+      "Hent FridgeBuddy i App Store eller Google Play.",
       "Åbn Indstillinger → Del med husstanden → Deltag med en kode.",
       "Skriv koden, eller scan QR-koden på deres telefon.",
     ],
     note: "Koden gælder i 48 timer, fra den blev oprettet. Det er gratis at deltage; det, du allerede har i appen, lægges sammen med husstandens.",
-    getApp: "Hent i Google Play",
+    googlePlay: "Hent i Google Play",
+    appStore: "Hent i App Store",
     languages: "Sprog",
   },
   nb: {
     title: "Bli med i en husstand i FridgeBuddy",
     heading: "En invitasjon til å dele kjøleskap",
-    lede: "Noen har invitert deg til husstanden sin i FridgeBuddy: det samme kjøleskapet og den samme handlelisten på alles telefoner.",
+    lede: "Noen har invitert deg til husstanden sin i FridgeBuddy: det samme kjøleskapet og den samme handlelisten på alles telefoner, både iPhone og Android.",
     codeLabel: "Invitasjonskoden din",
     noCode: "Be noen i husstanden om en kode, og gjør så slik:",
     steps: [
-      "Last ned FridgeBuddy fra Google Play.",
+      "Last ned FridgeBuddy fra App Store eller Google Play.",
       "Åpne Innstillinger → Del med husstanden → Bli med med en kode.",
       "Skriv inn koden, eller skann QR-koden på telefonen deres.",
     ],
     note: "Koden gjelder i 48 timer fra den ble opprettet. Det er gratis å bli med; det du allerede har i appen, slås sammen med husstandens.",
-    getApp: "Last ned fra Google Play",
+    googlePlay: "Last ned fra Google Play",
+    appStore: "Last ned fra App Store",
     languages: "Språk",
   },
 };
@@ -210,9 +219,14 @@ export default async function FridgeBuddyJoinPage({ searchParams }: Props) {
           ))}
         </ol>
 
-        <a className={j.play} href={GOOGLE_PLAY} target="_blank" rel="noreferrer">
-          <Image src="/googleplay.png" alt={t.getApp} width={182} height={54} />
-        </a>
+        <div className={j.stores}>
+          <a className={j.play} href={GOOGLE_PLAY} target="_blank" rel="noreferrer">
+            <Image src="/googleplay.png" alt={t.googlePlay} width={182} height={54} />
+          </a>
+          <a className={j.appStore} href={APP_STORE} target="_blank" rel="noreferrer">
+            {t.appStore}
+          </a>
+        </div>
 
         <p className={s.note}>{t.note}</p>
       </main>
